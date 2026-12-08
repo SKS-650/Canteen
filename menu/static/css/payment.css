@@ -1,0 +1,840 @@
+/* ============================================================
+   NCIT CANTEEN — Payment & Bill  |  payment.css
+   Bill receipt • Payment method cards • Khalti • Print
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap");
+
+/* ============================================================
+   PAYMENT PAGE LAYOUT
+   ============================================================ */
+.payment-page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+@media (max-width: 720px) {
+  .payment-page { grid-template-columns: 1fr; gap: 1.25rem; }
+}
+
+/* ============================================================
+   BILL CARD (payment_select.html — left column)
+   ============================================================ */
+.bill-card {
+  background: var(--surface, #fff);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:
+    0 4px 24px rgba(26,26,46,0.08),
+    0 1px 0 rgba(255,107,53,0.08) inset;
+  border: 1.5px solid var(--border, rgba(255,107,53,0.12));
+  position: sticky;
+  top: 80px;
+  transition: background 0.35s, border-color 0.35s;
+}
+
+.bill-rainbow-bar {
+  height: 5px;
+  background: linear-gradient(90deg,
+    #FF6B35, #EC4899, #7C3AED, #3B82F6, #00BCD4, #10B981);
+  background-size: 200% 100%;
+  animation: gradientShift 4s ease infinite;
+}
+@keyframes gradientShift {
+  0%  { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100%{ background-position: 0% 50%; }
+}
+
+.bill-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.25rem 0.75rem;
+  border-bottom: 1px dashed rgba(255,107,53,0.14);
+}
+.bill-logo { font-size: 2.4rem; line-height: 1; flex-shrink: 0; }
+.bill-title-block { flex: 1; }
+.bill-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--text, #1A1A2E);
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+}
+.bill-subtitle {
+  font-size: 0.72rem;
+  color: var(--text-muted, #9494B0);
+  margin-top: 2px;
+  font-weight: 500;
+}
+.bill-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.bill-meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--text-muted, #9494B0);
+}
+.bill-meta-row strong {
+  color: var(--text, #1A1A2E);
+  font-weight: 800;
+}
+
+.bill-divider {
+  font-size: 0.72rem;
+  color: var(--text-muted, #9494B0);
+  padding: 0.4rem 1.25rem;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.bill-items-table {
+  width: 100%;
+  border-collapse: collapse;
+  padding: 0 1.25rem;
+  display: table;
+}
+.bill-items-table th {
+  padding: 0.4rem 1.25rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--teal-dark, #0097A7);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(0,188,212,0.05);
+}
+[data-theme="dark"] .bill-items-table th { color: #4DD0E1; }
+
+.bi-name  { text-align: left; }
+.bi-qty   { text-align: center; width: 50px; }
+.bi-price { text-align: right; width: 70px; }
+.bi-sub   { text-align: right; width: 80px; }
+
+.bill-items-table td {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.84rem;
+  color: var(--text-sec, #4A4A6A);
+  border-bottom: 1px solid rgba(255,107,53,0.07);
+}
+.bill-items-table tbody tr:last-child td { border-bottom: none; }
+.bill-items-table tbody tr:hover td { background: rgba(255,107,53,0.03); }
+.bill-items-table td.bi-sub { font-weight: 800; color: var(--gold, #F59E0B); }
+.bill-items-table td.bi-qty { text-align: center; color: var(--purple, #7C3AED); font-weight: 700; }
+
+.bill-totals {
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.bill-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--text-sec, #4A4A6A);
+}
+.bill-total-row .text-muted { color: var(--text-muted, #9494B0); font-style: italic; }
+
+.bill-grand-total {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--text, #1A1A2E);
+  padding-top: 0.4rem;
+  border-top: 2px dashed rgba(255,107,53,0.20);
+  margin-top: 0.3rem;
+}
+.grand-amount {
+  color: var(--coral, #FF6B35);
+  font-size: 1.2rem;
+}
+
+.bill-thanks {
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-sec, #4A4A6A);
+  padding: 0.5rem 1.25rem 0.1rem;
+}
+.bill-tagline {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--text-muted, #9494B0);
+  padding-bottom: 1rem;
+}
+
+/* ============================================================
+   PAYMENT METHODS PANEL (right column)
+   ============================================================ */
+.pay-methods-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pay-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: var(--text, #1A1A2E);
+  font-family: "Poppins", sans-serif;
+}
+.pay-heading-icon { font-size: 1.3rem; }
+
+.pay-methods-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ── Individual payment method card ── */
+.pay-method-card {
+  background: var(--surface, #fff);
+  border: 2px solid transparent;
+  border-radius: 20px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  box-shadow: 0 4px 20px rgba(26,26,46,0.07);
+  transition:
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease,
+    border-color 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+.pay-method-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+}
+.pay-cash-card::before   { background: linear-gradient(90deg, #10B981, #34D399); }
+.pay-khalti-card::before { background: linear-gradient(90deg, #7C3AED, #A855F7, #EC4899); }
+
+.pay-cash-card:hover {
+  border-color: rgba(16,185,129,0.4);
+  box-shadow: 0 12px 36px rgba(16,185,129,0.15);
+  transform: translateY(-3px);
+}
+.pay-khalti-card:hover {
+  border-color: rgba(124,58,237,0.4);
+  box-shadow: 0 12px 36px rgba(124,58,237,0.15);
+  transform: translateY(-3px);
+}
+
+.pmc-icon { font-size: 2.4rem; line-height: 1; }
+
+.pmc-body { flex: 1; }
+.pmc-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text, #1A1A2E);
+  margin-bottom: 0.3rem;
+  font-family: "Poppins", sans-serif;
+}
+.pmc-desc {
+  font-size: 0.82rem;
+  color: var(--text-muted, #9494B0);
+  margin-bottom: 0.6rem;
+  line-height: 1.5;
+}
+.pmc-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+.pmc-bullets li {
+  font-size: 0.8rem;
+  color: var(--text-sec, #4A4A6A);
+  font-weight: 500;
+}
+
+/* Khalti feature badges */
+.khalti-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+.khalti-badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+}
+.khalti-badge-purple { background: rgba(124,58,237,0.12); color: #7C3AED; border: 1px solid rgba(124,58,237,0.25); }
+.khalti-badge-blue   { background: rgba(59,130,246,0.12);  color: #3B82F6; border: 1px solid rgba(59,130,246,0.25); }
+.khalti-badge-green  { background: rgba(16,185,129,0.12);  color: #059669; border: 1px solid rgba(16,185,129,0.25); }
+.khalti-badge-orange { background: rgba(245,158,11,0.12);  color: #D97706; border: 1px solid rgba(245,158,11,0.25); }
+[data-theme="dark"] .khalti-badge-purple { color: #A855F7; }
+[data-theme="dark"] .khalti-badge-blue   { color: #60A5FA; }
+[data-theme="dark"] .khalti-badge-green  { color: #34D399; }
+[data-theme="dark"] .khalti-badge-orange { color: #FCD34D; }
+
+/* ── Payment Buttons ── */
+.pmc-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  font-family: "Poppins", sans-serif;
+  cursor: pointer;
+  transition:
+    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.01em;
+}
+.pmc-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+.pmc-btn:hover::after { transform: translateX(100%); }
+.pmc-btn:hover  { transform: translateY(-2px); }
+.pmc-btn:active { transform: scale(0.97); }
+.pmc-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+.pmc-btn-cash {
+  background: linear-gradient(135deg, #059669 0%, #10B981 50%, #34D399 100%);
+  color: #fff;
+  box-shadow: 0 6px 24px rgba(16,185,129,0.40);
+}
+.pmc-btn-cash:hover { box-shadow: 0 10px 32px rgba(16,185,129,0.50); }
+
+.pmc-btn-khalti {
+  background: linear-gradient(135deg, #5B21B6 0%, #7C3AED 40%, #A855F7 100%);
+  color: #fff;
+  box-shadow: 0 6px 24px rgba(124,58,237,0.42);
+}
+.pmc-btn-khalti:hover { box-shadow: 0 10px 32px rgba(124,58,237,0.52); }
+
+.khalti-pay-icon { font-size: 1.1rem; }
+
+/* ── Summary strip ── */
+.pay-summary-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface, #fff);
+  border: 1.5px solid rgba(255,107,53,0.10);
+  border-radius: 999px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.82rem;
+  color: var(--text-muted, #9494B0);
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(26,26,46,0.05);
+}
+.pay-total-pill {
+  background: linear-gradient(135deg, rgba(255,107,53,0.1), rgba(124,58,237,0.1));
+  border: 1px solid rgba(255,107,53,0.2);
+  border-radius: 999px;
+  padding: 0.2rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--coral, #FF6B35);
+}
+.pay-total-pill strong { font-weight: 900; }
+
+/* ============================================================
+   CONFIRM PAGE — extra bits
+   ============================================================ */
+.confetti-strip {
+  font-size: 1rem;
+  letter-spacing: 4px;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  animation: fadeIn 0.6s 0.2s both;
+}
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+.pill-khalti { background: linear-gradient(135deg,rgba(124,58,237,0.12),rgba(168,85,247,0.12)); border-color: rgba(124,58,237,0.25); color: #7C3AED; }
+.pill-cash   { background: linear-gradient(135deg,rgba(16,185,129,0.12),rgba(52,211,153,0.12)); border-color: rgba(16,185,129,0.25); color: #059669; }
+[data-theme="dark"] .pill-khalti { color: #A855F7; }
+[data-theme="dark"] .pill-cash   { color: #34D399; }
+
+/* Payment status box */
+.payment-status-box {
+  border-radius: 14px;
+  padding: 0.9rem 1.1rem;
+  margin: 0 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.psb-success { background: rgba(16,185,129,0.09); border: 1.5px solid rgba(16,185,129,0.22); }
+.psb-pending { background: rgba(245,158,11,0.09); border: 1.5px solid rgba(245,158,11,0.22); }
+.psb-info    { background: rgba(59,130,246,0.09); border: 1.5px solid rgba(59,130,246,0.22); }
+.psb-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-sec, #4A4A6A);
+}
+.psb-icon { font-size: 1.1rem; }
+.psb-txn  { font-size: 0.75rem; color: var(--text-muted, #9494B0); }
+.psb-txn code {
+  background: var(--surface3, #F4F4FA);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  color: var(--purple, #7C3AED);
+}
+[data-theme="dark"] .psb-txn code { background: rgba(255,255,255,0.08); }
+
+/* Confirm action buttons */
+.confirm-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+.btn-bill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 1.75rem;
+  background: linear-gradient(135deg, #0097A7, #00BCD4, #4DD0E1);
+  color: #fff;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.95rem;
+  font-family: "Poppins", sans-serif;
+  box-shadow: 0 6px 20px rgba(0,188,212,0.38);
+  transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease;
+}
+.btn-bill:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,188,212,0.48); }
+
+/* ============================================================
+   PAYMENT ERROR PAGE
+   ============================================================ */
+.pay-error-card {
+  max-width: 480px;
+  margin: 2.5rem auto;
+  background: var(--surface, #fff);
+  border-radius: 24px;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(255,107,53,0.10);
+  border: 1.5px solid rgba(255,107,53,0.12);
+  position: relative;
+  overflow: hidden;
+  animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes popIn {
+  from { opacity:0; transform:scale(0.85) translateY(24px); }
+  to   { opacity:1; transform:scale(1) translateY(0); }
+}
+.pay-error-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, #FF6B35, #EC4899, #7C3AED);
+}
+.pec-icon  { font-size: 4rem; display: block; margin-bottom: 0.75rem; }
+.pec-title {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--text, #1A1A2E);
+  margin-bottom: 0.5rem;
+  font-family: "Poppins", sans-serif;
+}
+.pec-desc {
+  font-size: 0.9rem;
+  color: var(--text-sec, #4A4A6A);
+  margin-bottom: 1.25rem;
+  line-height: 1.6;
+}
+.pec-status-pill {
+  display: inline-block;
+  background: rgba(245,158,11,0.10);
+  border: 1px solid rgba(245,158,11,0.25);
+  border-radius: 999px;
+  padding: 0.3rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #D97706;
+  margin-bottom: 1.25rem;
+}
+.pec-actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+.pec-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  font-family: "Poppins", sans-serif;
+  transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease;
+}
+.pec-btn:hover { transform: translateY(-2px); }
+.pec-btn-retry {
+  background: linear-gradient(135deg, #FF6B35, #FF8E53);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(255,107,53,0.38);
+}
+.pec-btn-menu  {
+  background: var(--surface3, #F4F4FA);
+  color: var(--text-sec, #4A4A6A);
+  border: 1.5px solid var(--border-ui, rgba(0,0,0,0.08));
+}
+[data-theme="dark"] .pec-btn-menu { background: rgba(255,255,255,0.07); color: var(--text-sec); }
+.pec-help {
+  font-size: 0.8rem;
+  color: var(--text-muted, #9494B0);
+  line-height: 1.6;
+}
+.pec-debug {
+  margin-top: 1.5rem;
+  text-align: left;
+  background: var(--surface3, #F4F4FA);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+  color: var(--text-muted, #9494B0);
+  border: 1px solid var(--border-ui, rgba(0,0,0,0.08));
+}
+[data-theme="dark"] .pec-debug { background: rgba(255,255,255,0.05); }
+.pec-debug summary { cursor: pointer; font-weight: 700; color: var(--coral, #FF6B35); }
+.pec-debug pre {
+  margin-top: 0.5rem;
+  white-space: pre-wrap;
+  word-break: break-all;
+  font-size: 0.7rem;
+  background: rgba(0,0,0,0.04);
+  border-radius: 8px;
+  padding: 0.5rem;
+}
+[data-theme="dark"] .pec-debug pre { background: rgba(0,0,0,0.3); color: #A0A0C0; }
+
+/* ============================================================
+   PRINT BILL PAGE  (bill.html)
+   ============================================================ */
+.bill-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 540px;
+  margin-bottom: 1.25rem;
+  gap: 0.75rem;
+}
+.toolbar-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  background: rgba(255,107,53,0.09);
+  color: #FF6B35;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  font-family: "Poppins", sans-serif;
+  transition: background 0.2s ease;
+}
+.toolbar-back:hover { background: rgba(255,107,53,0.16); }
+.toolbar-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #1A1A2E;
+  font-family: "Poppins", sans-serif;
+}
+.toolbar-print-btn,
+.bottom-print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.25rem;
+  background: linear-gradient(135deg, #0097A7, #00BCD4);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  font-family: "Poppins", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0,188,212,0.35);
+  transition: transform 0.2s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.2s ease;
+}
+.toolbar-print-btn:hover,
+.bottom-print-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,188,212,0.45); }
+
+.bottom-print-btn {
+  margin-top: 1.5rem;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+}
+
+.bill-print-wrap {
+  width: 100%;
+  max-width: 400px;
+}
+
+.bill-card-print {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(26,26,46,0.12);
+  border: 1px solid rgba(255,107,53,0.10);
+  color: #1A1A2E;
+  font-family: "Poppins", sans-serif;
+}
+
+.bill-header-print {
+  text-align: center;
+  padding: 1.5rem 1.25rem 1rem;
+  border-bottom: 1px dashed rgba(255,107,53,0.14);
+}
+.bhp-logo   { font-size: 2.5rem; margin-bottom: 0.4rem; }
+.bhp-title  { font-size: 1.3rem; font-weight: 900; color: #1A1A2E; margin: 0; }
+.bhp-address{ font-size: 0.75rem; color: #9494B0; margin-top: 2px; }
+
+.bcp-divider {
+  font-size: 0.7rem;
+  color: #BDBDBD;
+  padding: 0.4rem 1rem;
+  letter-spacing: 0.02em;
+  user-select: none;
+}
+
+.bcp-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.3rem 0.5rem;
+  padding: 0.75rem 1.25rem;
+}
+.bcp-meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #9494B0;
+  gap: 0.25rem;
+}
+.bcp-meta-row strong { color: #1A1A2E; font-weight: 800; }
+.bcp-meta-full { grid-column: 1 / -1; }
+
+.bcp-items {
+  width: 100%;
+  border-collapse: collapse;
+}
+.bcp-items thead { background: rgba(0,188,212,0.06); }
+.bcp-items th {
+  padding: 0.5rem 1rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #0097A7;
+}
+.bcp-th-item { text-align: left; }
+.bcp-th-qty, .bcp-th-rate, .bcp-th-amt { text-align: right; width: 55px; }
+.bcp-items td {
+  padding: 0.5rem 1rem;
+  font-size: 0.82rem;
+  color: #4A4A6A;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+.bcp-items tbody tr:last-child td { border-bottom: none; }
+.bcp-td-item { text-align: left; }
+.bcp-td-qty, .bcp-td-rate { text-align: right; color: #7C3AED; font-weight: 700; }
+.bcp-td-amt { text-align: right; font-weight: 800; color: #F59E0B; }
+
+.bcp-totals {
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.bcp-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #9494B0;
+}
+.bcp-grand {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #1A1A2E;
+  padding-top: 0.4rem;
+  border-top: 2px dashed rgba(255,107,53,0.2);
+  margin-top: 0.3rem;
+}
+.bcp-grand span:last-child { color: #FF6B35; }
+
+.bcp-footer {
+  text-align: center;
+  padding: 1rem 1.25rem 1.25rem;
+}
+.bcp-thanks  { font-size: 0.9rem; font-weight: 700; color: #4A4A6A; margin-bottom: 2px; }
+.bcp-tagline { font-size: 0.72rem; color: #9494B0; margin-bottom: 0.6rem; }
+.bcp-barcode-line {
+  font-size: 0.65rem;
+  font-family: monospace;
+  color: #BDBDBD;
+  letter-spacing: 0.08em;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 480px) {
+  .payment-page { padding: 1rem 0.75rem 2rem; gap: 1rem; }
+  .bill-header { flex-wrap: wrap; }
+  .bill-meta { flex-direction: row; flex-wrap: wrap; }
+  .pmc-title { font-size: 0.95rem; }
+  .pmc-btn   { height: 48px; font-size: 0.88rem; }
+  .confirm-actions { flex-direction: column; align-items: center; }
+  .bill-toolbar { flex-wrap: wrap; justify-content: center; }
+  .bcp-meta-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   eSEWA PAYMENT METHOD
+   ============================================================ */
+.pay-esewa-card::before {
+  background: linear-gradient(90deg, #00A050, #00C462, #34D399);
+}
+.pay-esewa-card:hover {
+  border-color: rgba(0,160,80,0.4);
+  box-shadow: 0 12px 36px rgba(0,160,80,0.18);
+  transform: translateY(-3px);
+}
+
+.pmc-btn-esewa {
+  background: linear-gradient(135deg, #007A3D 0%, #00A050 50%, #00C462 100%);
+  color: #fff;
+  box-shadow: 0 6px 24px rgba(0,160,80,0.42);
+}
+.pmc-btn-esewa:hover { box-shadow: 0 10px 32px rgba(0,160,80,0.52); }
+
+/* eSewa feature badges */
+.esewa-badge-green {
+  background: rgba(0,160,80,0.10);
+  color: #007A3D;
+  border: 1px solid rgba(0,160,80,0.25);
+}
+.esewa-badge-teal {
+  background: rgba(0,188,212,0.10);
+  color: #0097A7;
+  border: 1px solid rgba(0,188,212,0.25);
+}
+.esewa-badge-olive {
+  background: rgba(130,170,0,0.10);
+  color: #6B8A00;
+  border: 1px solid rgba(130,170,0,0.25);
+}
+[data-theme="dark"] .esewa-badge-green  { color: #34D399; }
+[data-theme="dark"] .esewa-badge-teal   { color: #4DD0E1; }
+[data-theme="dark"] .esewa-badge-olive  { color: #BEF264; }
+
+/* eSewa confirmed pill */
+.pill-esewa {
+  background: linear-gradient(135deg, rgba(0,160,80,0.12), rgba(0,196,98,0.12));
+  border-color: rgba(0,160,80,0.28);
+  color: #007A3D;
+}
+[data-theme="dark"] .pill-esewa { color: #34D399; }
+
+/* ============================================================
+   FONEPAY PAYMENT METHOD
+   ============================================================ */
+.pay-fonepay-card::before {
+  background: linear-gradient(90deg, #DC3545, #E91E63, #3B82F6);
+}
+.pay-fonepay-card:hover {
+  border-color: rgba(220,53,69,0.4);
+  box-shadow: 0 12px 36px rgba(220,53,69,0.16);
+  transform: translateY(-3px);
+}
+
+.pmc-btn-fonepay {
+  background: linear-gradient(135deg, #B91C1C 0%, #DC3545 50%, #EF4444 100%);
+  color: #fff;
+  box-shadow: 0 6px 24px rgba(220,53,69,0.42);
+}
+.pmc-btn-fonepay:hover { box-shadow: 0 10px 32px rgba(220,53,69,0.52); }
+
+/* FonePay feature badges */
+.fonepay-badge-red {
+  background: rgba(220,53,69,0.10);
+  color: #B91C1C;
+  border: 1px solid rgba(220,53,69,0.25);
+}
+.fonepay-badge-blue {
+  background: rgba(59,130,246,0.10);
+  color: #1D4ED8;
+  border: 1px solid rgba(59,130,246,0.25);
+}
+.fonepay-badge-indigo {
+  background: rgba(99,102,241,0.10);
+  color: #4338CA;
+  border: 1px solid rgba(99,102,241,0.25);
+}
+.fonepay-badge-dark {
+  background: rgba(100,116,139,0.10);
+  color: #475569;
+  border: 1px solid rgba(100,116,139,0.25);
+}
+[data-theme="dark"] .fonepay-badge-red    { color: #FCA5A5; }
+[data-theme="dark"] .fonepay-badge-blue   { color: #93C5FD; }
+[data-theme="dark"] .fonepay-badge-indigo { color: #A5B4FC; }
+[data-theme="dark"] .fonepay-badge-dark   { color: #94A3B8; }
+
+/* FonePay confirmed pill */
+.pill-fonepay {
+  background: linear-gradient(135deg, rgba(220,53,69,0.10), rgba(59,130,246,0.10));
+  border-color: rgba(220,53,69,0.25);
+  color: #B91C1C;
+}
+[data-theme="dark"] .pill-fonepay { color: #FCA5A5; }
+
+/* ============================================================
+   PAYMENT METHOD GRID — 2-column on medium screens
+   ============================================================ */
+@media (min-width: 560px) {
+  .pay-methods-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+}
+@media (max-width: 559px) {
+  .pay-methods-grid { display: flex; flex-direction: column; gap: 1rem; }
+}

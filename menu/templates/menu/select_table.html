@@ -1,0 +1,143 @@
+﻿{% load i18n static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍽️ NCIT Canteen — Select Your Table</title>
+  <script src="{% static 'js/theme.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="icon" href="{% static 'favicon.ico' %}">
+</head>
+<body>
+<div class="select-page">
+
+  <!-- Extra decorative blob -->
+  <div class="blob-extra"></div>
+
+  <!-- ✦ Theme Switcher ✦ -->
+  <div class="select-theme-wrap">
+    <div class="theme-switcher" role="group" aria-label="Choose theme">
+      <button class="theme-btn" data-theme-btn="light"  onclick="__setTheme('light')"  aria-pressed="false" title="Light mode">
+        <span class="tb-icon">☀️</span><span class="tb-label">Light</span>
+      </button>
+      <button class="theme-btn" data-theme-btn="system" onclick="__setTheme('system')" aria-pressed="false" title="System default">
+        <span class="tb-icon">💻</span><span class="tb-label">Auto</span>
+      </button>
+      <button class="theme-btn" data-theme-btn="dark"   onclick="__setTheme('dark')"   aria-pressed="false" title="Dark mode">
+        <span class="tb-icon">🌙</span><span class="tb-label">Dark</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════
+       HERO
+  ══════════════════════════ -->
+  <div class="select-hero">
+
+    <!-- College badge -->
+    <div class="college-badge">
+      🎓 &nbsp;NCIT College &nbsp;·&nbsp; Balkumari, Lalitpur &nbsp;·&nbsp; Nepal
+    </div>
+
+    <!-- Logo with orbiting rings -->
+    <div class="hero-logo-wrap">
+      <span class="logo" aria-hidden="true">🍽️</span>
+      <span class="orbit-dot" aria-hidden="true">🥟</span>
+      <span class="orbit-dot" aria-hidden="true">🍔</span>
+      <span class="orbit-dot" aria-hidden="true">☕</span>
+      <span class="hero-ring"  aria-hidden="true"></span>
+      <span class="hero-ring-2" aria-hidden="true"></span>
+    </div>
+
+    <h1>
+      <span class="word-ncit">NCIT</span>&nbsp;<span class="word-canteen">Canteen</span>
+    </h1>
+
+    <p class="tagline">
+      🌟 Fresh &bull; Tasty &bull; Affordable &bull; Fast 🚀
+      <br>
+      ❤️ Made with love for NCIT students &amp; staff
+    </p>
+
+    <p class="instruction">
+      👇 &nbsp;Tap your table number to browse the menu
+    </p>
+
+  </div>
+
+  <!-- ══════════════════════════
+       STATS STRIP
+  ══════════════════════════ -->
+  <div class="stats-strip" role="list">
+    <div class="stat-pill" role="listitem">
+      <span class="stat-emoji">🍛</span><span>45+ Items</span>
+    </div>
+    <div class="stat-pill" role="listitem">
+      <span class="stat-emoji">⚡</span><span>Fast Service</span>
+    </div>
+    <div class="stat-pill" role="listitem">
+      <span class="stat-emoji">💳</span><span>Easy Order</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════
+       TABLE GRID
+  ══════════════════════════ -->
+  <div class="table-grid" role="list" aria-label="Available tables">
+    {% for table in tables %}
+    <a href="{% url 'menu_page' table_number=table.number %}"
+       class="table-btn"
+       role="listitem"
+       title="Go to Table {{ table.number }}">
+      <span class="table-number">{{ table.number }}</span>
+      <span class="table-label">🪑 Table</span>
+    </a>
+    {% empty %}
+    <p style="color:var(--text-muted); grid-column:1/-1; text-align:center; padding:2rem; font-weight:600;">
+      ⚠️ No tables configured yet.
+      <a href="/admin/" style="color:var(--coral); font-weight:800;">Add in admin →</a>
+    </p>
+    {% endfor %}
+  </div>
+
+  <!-- ══════════════════════════
+       FEATURES ROW
+  ══════════════════════════ -->
+  <div class="features-row" aria-label="Canteen highlights">
+    <div class="feature-card">
+      <span class="fc-icon">🥟</span>
+      <div class="fc-label">Fresh Food</div>
+      <div class="fc-sub">Made daily</div>
+    </div>
+    <div class="feature-card">
+      <span class="fc-icon">📱</span>
+      <div class="fc-label">Scan & Order</div>
+      <div class="fc-sub">Zero contact</div>
+    </div>
+    <div class="feature-card">
+      <span class="fc-icon">💸</span>
+      <div class="fc-label">Pay Online</div>
+      <div class="fc-sub">eSewa • Khalti</div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════
+       FOOTER
+  ══════════════════════════ -->
+  <p class="select-footer">
+    <span class="footer-row">
+      <span>✨ Powered by <strong>NCIT</strong></span>
+      <span class="footer-sep">|</span>
+      <span>🕐 Mon–Fri &nbsp;7am – 6pm</span>
+      <span class="footer-sep">|</span>
+      <span>📞 Support: Canteen Staff</span>
+    </span>
+    <span class="footer-row" style="font-size:0.72rem; opacity:0.65;">
+      🍴 Scan the QR code on your table to order instantly
+    </span>
+  </p>
+
+</div>
+</body>
+</html>

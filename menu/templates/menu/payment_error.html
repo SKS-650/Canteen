@@ -1,0 +1,63 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚠️ Payment Issue | NCIT Canteen</title>
+  <script src="{% static 'js/theme.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/payment.css' %}">
+  <link rel="icon" href="{% static 'favicon.ico' %}">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <h1>🍽️ NCIT Canteen <span class="brand-ncit">NCIT</span></h1>
+    </div>
+  </header>
+
+  <main class="payment-page">
+    <div class="pay-error-card">
+      <div class="pec-icon">{% if cancelled %}😔{% else %}⚠️{% endif %}</div>
+      <h2 class="pec-title">
+        {% if cancelled %}Payment Cancelled{% else %}Payment Not Completed{% endif %}
+      </h2>
+      <p class="pec-desc">{{ error }}</p>
+
+      {% if khalti_status %}
+      <div class="pec-status-pill">
+        Khalti Status: <strong>{{ khalti_status }}</strong>
+      </div>
+      {% endif %}
+
+      <div class="pec-actions">
+        <a href="{% url 'payment_select' order_id=order.id %}" class="pec-btn pec-btn-retry">
+          🔄 Try Again
+        </a>
+        <a href="{% url 'menu_page' table_number=order.table.number %}" class="pec-btn pec-btn-menu">
+          🍽️ Back to Menu
+        </a>
+      </div>
+
+      <p class="pec-help">
+        💬 Need help? Contact the canteen staff at your table.<br>
+        You can always pay with <strong>cash</strong> instead.
+      </p>
+
+      {% if raw %}
+      <details class="pec-debug">
+        <summary>🔧 Developer info (click to expand)</summary>
+        <pre>{{ raw }}</pre>
+        <p style="margin-top:0.5rem; font-size:0.78rem;">
+          👉 Add your Khalti secret key to <code>.env</code>:<br>
+          <code>KHALTI_SECRET_KEY=your_key_from_test-admin.khalti.com</code>
+        </p>
+      </details>
+      {% endif %}
+    </div>
+  </main>
+
+</body>
+</html>

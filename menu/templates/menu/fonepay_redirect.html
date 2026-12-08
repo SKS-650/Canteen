@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecting to FonePay… | NCIT Canteen</title>
+  <script src="{% static 'js/theme.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    .redirect-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+      gap: 1.25rem;
+      text-align: center;
+      padding: 2rem;
+    }
+    .redirect-logo { font-size: 4rem; animation: pulse 1s ease infinite alternate; }
+    @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.12); } }
+    .redirect-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text, #1A1A2E);
+      font-family: "Poppins", sans-serif;
+    }
+    .redirect-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted, #9494B0);
+    }
+    .redirect-spinner {
+      width: 44px; height: 44px;
+      border: 4px solid rgba(220,53,69,0.15);
+      border-top-color: #DC3545;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <main class="redirect-wrap">
+    <div class="redirect-logo">📲</div>
+    <div class="redirect-title">Redirecting to FonePay…</div>
+    <div class="redirect-sub">Please wait — do not close this tab.</div>
+    <div class="redirect-spinner"></div>
+  </main>
+
+  <!-- Auto-submit form — sends the browser to FonePay -->
+  <form id="fonepay-form" method="POST" action="{{ fonepay_url }}">
+    <input type="hidden" name="PID"      value="{{ PID }}">
+    <input type="hidden" name="MD"       value="{{ MD }}">
+    <input type="hidden" name="PRN"      value="{{ PRN }}">
+    <input type="hidden" name="AMT"      value="{{ AMT }}">
+    <input type="hidden" name="CRN"      value="{{ CRN }}">
+    <input type="hidden" name="DT"       value="{{ DT }}">
+    <input type="hidden" name="R1"       value="{{ R1 }}">
+    <input type="hidden" name="R2"       value="{{ R2 }}">
+    <input type="hidden" name="RU"       value="{{ RU }}">
+    <input type="hidden" name="CHECKSUM" value="{{ CHECKSUM }}">
+  </form>
+
+  <script>
+    window.addEventListener("load", function () {
+      document.getElementById("fonepay-form").submit();
+    });
+  </script>
+</body>
+</html>

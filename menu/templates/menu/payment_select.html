@@ -1,0 +1,252 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💳 Payment — Order #{{ order.id }} | NCIT Canteen</title>
+  <script src="{% static 'js/theme.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/payment.css' %}">
+  <link rel="icon" href="{% static 'favicon.ico' %}">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <h1>💳 {% trans "Payment" %} <span class="brand-ncit">NCIT</span></h1>
+      <div class="header-right">
+        <span class="table-badge">🪑 {% trans "Table" %} {{ order.table.number }}</span>
+        <div class="theme-switcher" role="group" aria-label="Theme">
+          <button class="theme-btn" data-theme-btn="light"  onclick="__setTheme('light')"  aria-pressed="false"><span class="tb-icon">☀️</span><span class="tb-label">Light</span></button>
+          <button class="theme-btn" data-theme-btn="system" onclick="__setTheme('system')" aria-pressed="false"><span class="tb-icon">💻</span><span class="tb-label">Auto</span></button>
+          <button class="theme-btn" data-theme-btn="dark"   onclick="__setTheme('dark')"   aria-pressed="false"><span class="tb-icon">🌙</span><span class="tb-label">Dark</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="payment-page">
+
+    <!-- ══════════════════════════════════════
+         BILL RECEIPT
+    ══════════════════════════════════════ -->
+    <div class="bill-card" id="bill-card">
+
+      <!-- Rainbow top bar -->
+      <div class="bill-rainbow-bar"></div>
+
+      <!-- Bill header -->
+      <div class="bill-header">
+        <div class="bill-logo">🍽️</div>
+        <div class="bill-title-block">
+          <h2 class="bill-title">NCIT Canteen</h2>
+          <p class="bill-subtitle">🏫 Balkumari, Lalitpur &nbsp;·&nbsp; Nepal</p>
+        </div>
+        <div class="bill-meta">
+          <div class="bill-meta-row"><span>📋 Order</span><strong>#{{ order.id }}</strong></div>
+          <div class="bill-meta-row"><span>🪑 Table</span><strong>{{ order.table.number }}</strong></div>
+          <div class="bill-meta-row"><span>🕐 Time</span><strong>{{ order.created_at|time:"H:i" }}</strong></div>
+        </div>
+      </div>
+
+      <!-- Divider with scissors -->
+      <div class="bill-divider">✂ ─────────────────────────────────</div>
+
+      <!-- Items -->
+      <table class="bill-items-table">
+        <thead>
+          <tr>
+            <th class="bi-name">🍴 Item</th>
+            <th class="bi-qty">Qty</th>
+            <th class="bi-price">Unit</th>
+            <th class="bi-sub">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr>
+            <td class="bi-name">{{ item.menu_item.name_en }}</td>
+            <td class="bi-qty">×{{ item.quantity }}</td>
+            <td class="bi-price">{{ item.unit_price }}</td>
+            <td class="bi-sub">{{ item.subtotal }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="bill-divider">─────────────────────────────────────</div>
+
+      <!-- Totals -->
+      <div class="bill-totals">
+        <div class="bill-total-row">
+          <span>🧮 Subtotal</span>
+          <span>NPR {{ total }}</span>
+        </div>
+        <div class="bill-total-row">
+          <span>🏛️ Tax / Service</span>
+          <span class="text-muted">Included</span>
+        </div>
+        <div class="bill-total-row bill-grand-total">
+          <span>💰 Grand Total</span>
+          <span class="grand-amount">NPR {{ total }}</span>
+        </div>
+      </div>
+
+      <div class="bill-divider">─────────────────────────────────────</div>
+
+      <!-- Footer message -->
+      <p class="bill-thanks">🙏 Thank you for dining with us!</p>
+      <p class="bill-tagline">✨ NCIT Canteen &nbsp;·&nbsp; Fresh &bull; Tasty &bull; Affordable</p>
+    </div><!-- /.bill-card -->
+
+    <!-- ══════════════════════════════════════
+         PAYMENT METHOD SELECTOR
+    ══════════════════════════════════════ -->
+    <div class="pay-methods-wrap">
+      <h3 class="pay-heading">
+        <span class="pay-heading-icon">💳</span>
+        Choose Payment Method
+      </h3>
+
+      <div class="pay-methods-grid">
+
+        <!-- ── CASH ── -->
+        <div class="pay-method-card pay-cash-card" id="cash-card">
+          <div class="pmc-icon">💵</div>
+          <div class="pmc-body">
+            <div class="pmc-title">Pay with Cash</div>
+            <div class="pmc-desc">Hand cash to the canteen staff after collecting your order</div>
+            <ul class="pmc-bullets">
+              <li>✅ No app required</li>
+              <li>✅ Instant — no processing wait</li>
+              <li>✅ Always available</li>
+            </ul>
+          </div>
+          <form method="post" action="{% url 'pay_cash' order_id=order.id %}">
+            {% csrf_token %}
+            <button type="submit" class="pmc-btn pmc-btn-cash" id="btn-cash">
+              💵 Confirm Cash Payment
+            </button>
+          </form>
+        </div>
+
+        <!-- ── KHALTI ── -->
+        <div class="pay-method-card pay-khalti-card" id="khalti-card">
+          <div class="pmc-icon">📱</div>
+          <div class="pmc-body">
+            <div class="pmc-title">Pay with Khalti</div>
+            <div class="pmc-desc">Pay online using Khalti wallet, eBanking, Mobile Banking, or Cards</div>
+            <ul class="pmc-bullets">
+              <li>⚡ Instant digital payment</li>
+              <li>🔒 Secure & verified</li>
+              <li>🏦 20+ banks supported</li>
+              <li>💳 VISA / MasterCard accepted</li>
+            </ul>
+            <div class="khalti-badges">
+              <span class="khalti-badge khalti-badge-purple">Khalti Wallet</span>
+              <span class="khalti-badge khalti-badge-blue">eBanking</span>
+              <span class="khalti-badge khalti-badge-green">mBanking</span>
+              <span class="khalti-badge khalti-badge-orange">Cards</span>
+            </div>
+          </div>
+          <form method="post" action="{% url 'pay_khalti_initiate' order_id=order.id %}" id="khalti-form">
+            {% csrf_token %}
+            <button type="submit" class="pmc-btn pmc-btn-khalti" id="btn-khalti">
+              <span class="khalti-pay-icon">📱</span>
+              Pay NPR {{ total }} via Khalti
+            </button>
+          </form>
+        </div>
+
+        <!-- ── eSEWA ── -->
+        <div class="pay-method-card pay-esewa-card" id="esewa-card">
+          <div class="pmc-icon">🟢</div>
+          <div class="pmc-body">
+            <div class="pmc-title">Pay with eSewa</div>
+            <div class="pmc-desc">Pay using Nepal's most trusted digital wallet — eSewa</div>
+            <ul class="pmc-bullets">
+              <li>⚡ Instant wallet payment</li>
+              <li>🔒 256-bit encrypted & secure</li>
+              <li>🏦 Connect bank accounts</li>
+              <li>💳 Load via SCT / VISA cards</li>
+            </ul>
+            <div class="khalti-badges">
+              <span class="khalti-badge esewa-badge-green">eSewa Wallet</span>
+              <span class="khalti-badge esewa-badge-teal">eBanking</span>
+              <span class="khalti-badge esewa-badge-olive">SCT Cards</span>
+            </div>
+          </div>
+          <form method="post" action="{% url 'pay_esewa_initiate' order_id=order.id %}" id="esewa-form">
+            {% csrf_token %}
+            <button type="submit" class="pmc-btn pmc-btn-esewa" id="btn-esewa">
+              🟢 Pay NPR {{ total }} via eSewa
+            </button>
+          </form>
+        </div>
+
+        <!-- ── FONEPAY ── -->
+        <div class="pay-method-card pay-fonepay-card" id="fonepay-card">
+          <div class="pmc-icon">📲</div>
+          <div class="pmc-body">
+            <div class="pmc-title">Pay with FonePay</div>
+            <div class="pmc-desc">Scan QR or pay via your bank's mobile banking app through FonePay</div>
+            <ul class="pmc-bullets">
+              <li>📲 QR-based instant payment</li>
+              <li>🏦 All major Nepali banks</li>
+              <li>🔒 RBI-compliant security</li>
+              <li>✅ No wallet top-up needed</li>
+            </ul>
+            <div class="khalti-badges">
+              <span class="khalti-badge fonepay-badge-red">FonePay QR</span>
+              <span class="khalti-badge fonepay-badge-blue">NIC Asia</span>
+              <span class="khalti-badge fonepay-badge-indigo">Nabil Bank</span>
+              <span class="khalti-badge fonepay-badge-dark">+30 Banks</span>
+            </div>
+          </div>
+          <form method="post" action="{% url 'pay_fonepay_initiate' order_id=order.id %}" id="fonepay-form">
+            {% csrf_token %}
+            <button type="submit" class="pmc-btn pmc-btn-fonepay" id="btn-fonepay">
+              📲 Pay NPR {{ total }} via FonePay
+            </button>
+          </form>
+        </div>
+
+      </div><!-- /.pay-methods-grid -->
+
+      <!-- Amount summary below buttons -->
+      <div class="pay-summary-strip">
+        <span>🛒 {{ items|length }} item{{ items|length|pluralize }}</span>
+        <span class="pay-total-pill">Total: <strong>NPR {{ total }}</strong></span>
+      </div>
+
+    </div><!-- /.pay-methods-wrap -->
+
+  </main>
+
+  <script>
+    // Khalti button loading state
+    document.getElementById('khalti-form').addEventListener('submit', function() {
+      var btn = document.getElementById('btn-khalti');
+      btn.disabled = true;
+      btn.innerHTML = '⏳ Redirecting to Khalti…';
+      btn.style.opacity = '0.8';
+    });
+    // eSewa button loading state
+    document.getElementById('esewa-form').addEventListener('submit', function() {
+      var btn = document.getElementById('btn-esewa');
+      btn.disabled = true;
+      btn.innerHTML = '⏳ Redirecting to eSewa…';
+      btn.style.opacity = '0.8';
+    });
+    // FonePay button loading state
+    document.getElementById('fonepay-form').addEventListener('submit', function() {
+      var btn = document.getElementById('btn-fonepay');
+      btn.disabled = true;
+      btn.innerHTML = '⏳ Redirecting to FonePay…';
+      btn.style.opacity = '0.8';
+    });
+  </script>
+</body>
+</html>

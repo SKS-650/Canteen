@@ -1,0 +1,151 @@
+{% load i18n static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧾 Bill — Order #{{ order.id }} | NCIT Canteen</title>
+  <link rel="stylesheet" href="{% static 'css/payment.css' %}">
+  <link rel="icon" href="{% static 'favicon.ico' %}">
+  <style>
+    /* ── Print-only overrides ── */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; margin: 0; }
+      .bill-print-wrap { max-width: 100%; padding: 0; }
+      .bill-card-print { box-shadow: none; border: none; }
+    }
+    @media screen {
+      body {
+        background: linear-gradient(135deg, #FFF3EE, #EEF0FF, #F0FFFE);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 2rem 1rem 4rem;
+        font-family: "Poppins", sans-serif;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCREEN-ONLY TOOLBAR -->
+  <div class="bill-toolbar no-print">
+    <a href="{% url 'order_confirmed' order_id=order.id %}" class="toolbar-back">
+      ← Back to Order
+    </a>
+    <h2 class="toolbar-title">🧾 Bill Receipt</h2>
+    <button class="toolbar-print-btn" onclick="window.print()">
+      🖨️ Print Bill
+    </button>
+  </div>
+
+  <!-- BILL CARD (screen + print) -->
+  <div class="bill-print-wrap">
+    <div class="bill-card-print">
+
+      <!-- Rainbow strip -->
+      <div class="bill-rainbow-bar"></div>
+
+      <!-- Header -->
+      <div class="bill-header-print">
+        <div class="bhp-logo">🍽️</div>
+        <div class="bhp-title">NCIT Canteen</div>
+        <div class="bhp-address">Balkumari, Lalitpur, Nepal</div>
+        <div class="bhp-address">📞 Canteen Staff &nbsp;|&nbsp; 🕐 Mon–Fri 7am–6pm</div>
+      </div>
+
+      <div class="bcp-divider">✂ ─────────────────────────────────────────</div>
+
+      <!-- Order meta -->
+      <div class="bcp-meta-grid">
+        <div class="bcp-meta-row"><span>📋 Order #</span><strong>{{ order.id }}</strong></div>
+        <div class="bcp-meta-row"><span>🪑 Table</span><strong>{{ order.table.number }}</strong></div>
+        <div class="bcp-meta-row"><span>📅 Date</span><strong>{{ order.created_at|date:"d M Y" }}</strong></div>
+        <div class="bcp-meta-row"><span>🕐 Time</span><strong>{{ order.created_at|time:"H:i" }}</strong></div>
+        {% if payment %}
+        <div class="bcp-meta-row">
+          <span>💳 Payment</span>
+          <strong>
+            {% if payment.method == "KHALTI" %}📱 Khalti{% else %}💵 Cash{% endif %}
+          </strong>
+        </div>
+        <div class="bcp-meta-row">
+          <span>✅ Status</span>
+          <strong style="color:{% if payment.status == 'COMPLETED' %}#059669{% else %}#F59E0B{% endif %}">
+            {{ payment.get_status_display }}
+          </strong>
+        </div>
+        {% if payment.transaction_id %}
+        <div class="bcp-meta-row bcp-meta-full">
+          <span>🔑 Txn ID</span><strong style="font-size:0.75rem;">{{ payment.transaction_id }}</strong>
+        </div>
+        {% endif %}
+        {% endif %}
+      </div>
+
+      <div class="bcp-divider">─────────────────────────────────────────────</div>
+
+      <!-- Items -->
+      <table class="bcp-items">
+        <thead>
+          <tr>
+            <th class="bcp-th-item">Item</th>
+            <th class="bcp-th-qty">Qty</th>
+            <th class="bcp-th-rate">Rate</th>
+            <th class="bcp-th-amt">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr>
+            <td class="bcp-td-item">{{ item.menu_item.name_en }}</td>
+            <td class="bcp-td-qty">{{ item.quantity }}</td>
+            <td class="bcp-td-rate">{{ item.unit_price }}</td>
+            <td class="bcp-td-amt">{{ item.subtotal }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div class="bcp-divider">─────────────────────────────────────────────</div>
+
+      <!-- Totals -->
+      <div class="bcp-totals">
+        <div class="bcp-total-row">
+          <span>Subtotal</span>
+          <span>NPR {{ total }}</span>
+        </div>
+        <div class="bcp-total-row">
+          <span>Tax & Service</span>
+          <span>Included</span>
+        </div>
+        <div class="bcp-total-row bcp-grand">
+          <span>💰 GRAND TOTAL</span>
+          <span>NPR {{ total }}</span>
+        </div>
+      </div>
+
+      <div class="bcp-divider">─────────────────────────────────────────────</div>
+
+      <!-- Footer -->
+      <div class="bcp-footer">
+        <p class="bcp-thanks">🙏 Thank you for your visit!</p>
+        <p class="bcp-tagline">✨ NCIT Canteen &nbsp;—&nbsp; Fresh &bull; Tasty &bull; Affordable</p>
+        <div class="bcp-barcode-line">
+          ▌▐▌▐ Order #{{ order.id }} ▌▐▌▐
+        </div>
+      </div>
+
+    </div><!-- /.bill-card-print -->
+  </div>
+
+  <!-- SCREEN-ONLY SECOND PRINT BUTTON -->
+  <button class="bottom-print-btn no-print" onclick="window.print()">
+    🖨️ Print This Bill
+  </button>
+
+</body>
+</html>

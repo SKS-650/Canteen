@@ -1,0 +1,138 @@
+﻿{% load i18n static %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✅ {% trans "Order Confirmed" %} | NCIT Canteen</title>
+  <script src="{% static 'js/theme.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/payment.css' %}">
+  <link rel="icon" href="{% static 'favicon.ico' %}">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <h1>🍽️ NCIT Canteen <span class="brand-ncit">NCIT</span></h1>
+      <div class="header-right">
+        <div class="theme-switcher" role="group" aria-label="Theme">
+          <button class="theme-btn" data-theme-btn="light"  onclick="__setTheme('light')"  aria-pressed="false"><span class="tb-icon">☀️</span><span class="tb-label">Light</span></button>
+          <button class="theme-btn" data-theme-btn="system" onclick="__setTheme('system')" aria-pressed="false"><span class="tb-icon">💻</span><span class="tb-label">Auto</span></button>
+          <button class="theme-btn" data-theme-btn="dark"   onclick="__setTheme('dark')"   aria-pressed="false"><span class="tb-icon">🌙</span><span class="tb-label">Dark</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="confirm-page">
+
+    <!-- Confetti strip -->
+    <div class="confetti-strip" aria-hidden="true">🎉 🎊 ✨ 🎉 🎊 ✨ 🎉 🎊 ✨ 🎉 🎊 ✨ 🎉</div>
+
+    <div class="confirm-card">
+
+      <span class="confirm-icon">🎉</span>
+      <h2>{% trans "Order Confirmed!" %}</h2>
+
+      <p class="subtitle">
+        <span class="pill">🪑 {% trans "Table" %} {{ order.table.number }}</span>
+        <span class="pill">📋 #{{ order.id }}</span>
+        {% if payment %}
+          {% if payment.method == "KHALTI" %}
+          <span class="pill pill-khalti">📱 Paid via Khalti</span>
+          {% elif payment.method == "ESEWA" %}
+          <span class="pill pill-esewa">🟢 Paid via eSewa</span>
+          {% elif payment.method == "FONEPAY" %}
+          <span class="pill pill-fonepay">📲 Paid via FonePay</span>
+          {% else %}
+          <span class="pill pill-cash">💵 Cash Payment</span>
+          {% endif %}
+        {% else %}
+          <span class="pill">⏱️ Preparing</span>
+        {% endif %}
+      </p>
+
+      <!-- Items table -->
+      <table class="confirm-items">
+        <thead>
+          <tr>
+            <th>🍴 {% trans "Item" %}</th>
+            <th class="qty-cell">🔢 Qty</th>
+            <th style="text-align:right">💰 Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr>
+            <td>{{ item.menu_item.name_en }}</td>
+            <td class="qty-cell">× {{ item.quantity }}</td>
+            <td class="price-cell">NPR {{ item.subtotal }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <p class="confirm-total">
+        <span class="total-label">✨ {% trans "Grand Total" %}</span>
+        <span class="total-val">NPR {{ total }}</span>
+      </p>
+
+      <!-- Payment status block -->
+      {% if payment %}
+      <div class="payment-status-box
+            {% if payment.status == 'COMPLETED' %}psb-success
+            {% elif payment.status == 'PENDING' %}psb-pending
+            {% else %}psb-info{% endif %}">
+        <div class="psb-row">
+          {% if payment.status == "COMPLETED" %}
+            <span class="psb-icon">✅</span>
+            <span>Payment <strong>Completed</strong></span>
+          {% elif payment.status == "PENDING" %}
+            <span class="psb-icon">⏳</span>
+            <span>Payment <strong>Pending</strong></span>
+          {% else %}
+            <span class="psb-icon">💵</span>
+            <span>Pay at counter</span>
+          {% endif %}
+        </div>
+        {% if payment.method == "KHALTI" and payment.transaction_id %}
+        <div class="psb-row psb-txn">
+          🔑 Txn: <code>{{ payment.transaction_id }}</code>
+        </div>
+        {% endif %}
+        {% if payment.method == "ESEWA" and payment.esewa_ref_id %}
+        <div class="psb-row psb-txn">
+          🟢 eSewa Ref: <code>{{ payment.esewa_ref_id }}</code>
+        </div>
+        {% endif %}
+        {% if payment.method == "FONEPAY" and payment.fonepay_pir %}
+        <div class="psb-row psb-txn">
+          📲 FonePay Ref: <code>{{ payment.fonepay_pir }}</code>
+        </div>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      <!-- Info box -->
+      <div class="confirm-info-box">
+        <div class="info-row">🧑‍🍳 Our kitchen is preparing your order</div>
+        <div class="info-row">🔔 You'll be called when it's ready</div>
+        <div class="info-row">😊 Thank you for dining with us!</div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="confirm-actions">
+        <a href="{% url 'bill_print' order_id=order.id %}" class="btn-bill" target="_blank">
+          🧾 View & Print Bill
+        </a>
+        <a href="{% url 'menu_page' table_number=order.table.number %}" class="btn-back">
+          ➕ Order More
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>
