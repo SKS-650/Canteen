@@ -1,0 +1,87 @@
+﻿# Nepali translations for Canteen Ordering System
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ne\n"
+
+msgid "Menu"
+msgstr "मेनु"
+
+msgid "Table"
+msgstr "टेबल"
+
+msgid "Total"
+msgstr "जम्मा"
+
+msgid "Place Order"
+msgstr "अर्डर गर्नुहोस्"
+
+msgid "Order Confirmed"
+msgstr "अर्डर पुष्टि भयो"
+
+msgid "Your order has been placed!"
+msgstr "तपाईंको अर्डर दिइएको छ!"
+
+msgid "Order"
+msgstr "अर्डर"
+
+msgid "Item"
+msgstr "परिकार"
+
+msgid "Qty"
+msgstr "संख्या"
+
+msgid "Price"
+msgstr "मूल्य"
+
+msgid "Order More"
+msgstr "थप अर्डर गर्नुहोस्"
+
+msgid "English"
+msgstr "अंग्रेजी"
+
+msgid "Nepali"
+msgstr "नेपाली"
+
+msgid "Kitchen Display"
+msgstr "भान्साघर"
+
+msgid "Pending"
+msgstr "पर्खाइमा"
+
+msgid "In Progress"
+msgstr "तयारी हुँदैछ"
+
+msgid "Completed"
+msgstr "सम्पन्न"
+
+msgid "Start"
+msgstr "सुरु गर्नुहोस्"
+
+msgid "Complete"
+msgstr "सकियो"
+
+msgid "No active orders"
+msgstr "कुनै सक्रिय अर्डर छैन"
+
+msgid "Categories"
+msgstr "श्रेणीहरू"
+
+msgid "Available"
+msgstr "उपलब्ध"
+
+msgid "Unavailable"
+msgstr "अनुपलब्ध"
+
+msgid "Select Table"
+msgstr "टेबल छान्नुहोस्"
+
+msgid "Select Your Table"
+msgstr "आफ्नो टेबल छान्नुहोस्"
+
+msgid "Tap your table number to view the menu"
+msgstr "मेनु हेर्न आफ्नो टेबल नम्बरमा थिच्नुहोस्"
+
+msgid "No tables available. Please ask staff."
+msgstr "कुनै टेबल उपलब्ध छैन। कृपया कर्मचारीलाई सोध्नुहोस्।"

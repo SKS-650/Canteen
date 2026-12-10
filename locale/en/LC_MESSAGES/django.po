@@ -1,0 +1,78 @@
+﻿# English translations for Canteen Ordering System
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Table"
+msgstr "Table"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Place Order"
+msgstr "Place Order"
+
+msgid "Order Confirmed"
+msgstr "Order Confirmed"
+
+msgid "Your order has been placed!"
+msgstr "Your order has been placed!"
+
+msgid "Order"
+msgstr "Order"
+
+msgid "Item"
+msgstr "Item"
+
+msgid "Qty"
+msgstr "Qty"
+
+msgid "Price"
+msgstr "Price"
+
+msgid "Order More"
+msgstr "Order More"
+
+msgid "English"
+msgstr "English"
+
+msgid "Nepali"
+msgstr "Nepali"
+
+msgid "Kitchen Display"
+msgstr "Kitchen Display"
+
+msgid "Pending"
+msgstr "Pending"
+
+msgid "In Progress"
+msgstr "In Progress"
+
+msgid "Completed"
+msgstr "Completed"
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Complete"
+msgstr "Complete"
+
+msgid "No active orders"
+msgstr "No active orders"
+
+msgid "Select Table"
+msgstr "Select Table"
+
+msgid "Select Your Table"
+msgstr "Select Your Table"
+
+msgid "Tap your table number to view the menu"
+msgstr "Tap your table number to view the menu"
+
+msgid "No tables available. Please ask staff."
+msgstr "No tables available. Please ask staff."
