@@ -1118,16 +1118,27 @@ a { text-decoration: none; color: inherit; }
 }
 .select-theme-wrap .theme-switcher {
   background: var(--glass-strong);
-  border-color: var(--border-ui);
+  border: 1.5px solid var(--border-ui);
   box-shadow: var(--shadow-sm);
 }
-.select-theme-wrap .theme-btn { color: var(--text-sec); }
+/* Override: inactive buttons need DARK text because background is white/glass */
+.select-theme-wrap .theme-btn {
+  color: var(--text-sec);
+  background: transparent;
+}
+.select-theme-wrap .theme-btn:hover {
+  color: var(--coral);
+  background: rgba(255,87,51,0.07);
+}
 .select-theme-wrap .theme-btn--active {
   background: var(--grad-coral);
   color: #fff;
   box-shadow: 0 2px 12px rgba(255,87,51,0.35);
 }
-.select-theme-wrap .theme-btn--active:hover { background: var(--grad-coral); color: #fff; }
+.select-theme-wrap .theme-btn--active:hover {
+  background: var(--grad-coral);
+  color: #fff;
+}
 
 /* ── HERO ── */
 .select-hero {
